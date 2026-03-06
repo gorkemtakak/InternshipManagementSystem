@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form 4 - Internship Assessment</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 text-gray-700 min-h-screen flex">
+    <!-- Sidebar Hoca için -->
+    <div class="w-64 bg-white h-screen shadow-md">
+      <!-- Header Section -->
+      <div class="p-6">
+        <img
+          src="C:\Users\Emir\Desktop\Yazıılım html\üü.png"
+          alt="University Logo"
+          class="w-15 h-15 mb-4"
+        />
+        <h1 class="text-gray-700 text-xl font-semibold">
+          INTERNSHIP MANAGEMENT SYSTEM
+        </h1>
+      </div>
+      <!-- Menu Items -->
+      <nav class="mt-6">
+        <ul>
+          <li class="mb-4">
+            <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+                />
+              </svg>
+              <span routerLink="/advisor-overview">Main Page</span>
+            </a>
+          </li>
+          <li class="mb-4">
+            <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+                />
+              </svg>
+              <span routerLink="/advisor-formListPage1">Form List</span>
+            </a>
+          </li>
+          <li class="mb-4">
+            <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+                />
+              </svg>
+              <span routerLink="/advisor-internshipBookPage1"
+                >Internship Book List</span
+              >
+            </a>
+          </li>
+          <li class="mb-4">
+            <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                />
+              </svg>
+              <span routerLink="/advisor-profilePage">Profile</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46"
+                />
+              </svg>
+              <span routerLink="/advisor-announcementPage">Announcement</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6">
+      <!-- Student Information Header -->
+      <div class="border-b pb-2 mb-4">
+        <h1 class="text-center text-base font-semibold">Student Information</h1>
+      </div>
+
+      <!-- Student Info Fields (2 rows, 4 columns) -->
+      <div class="grid grid-cols-4 gap-4 text-sm mb-6">
+        <!-- Row 1 -->
+        <div>
+          <label class="block font-medium mb-1">Student Name</label>
+          <span>{{advisorService.form4ByInternshipId.studentName}}</span>
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Student Surname</label>
+          <span>{{advisorService.form4ByInternshipId.studentSurname}}</span>
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Student ID</label>
+          <span>{{advisorService.form4ByInternshipId.schoolId}}</span>
+        </div>
+
+        <!-- Row 2 -->
+        <div>
+          <label class="block font-medium mb-1"
+            >{{advisorService.form4ByInternshipId.studentDepartment}}</label
+          >
+          <span>Software Engineering</span>
+        </div>
+        <div>
+          <label class="block font-medium mb-1"
+            >{{advisorService.form4ByInternshipId.studentEmail}}</label
+          >
+          <span>Software Engineering</span>
+        </div>
+        <div>
+          <label class="block font-medium mb-1"
+            >{{advisorService.form4ByInternshipId.startDate|date}}</label
+          >
+          <span>12.01.2024</span>
+        </div>
+        <div>
+          <label class="block font-medium mb-1"
+            >{{advisorService.form4ByInternshipId.endDate|date}}</label
+          >
+          <span>12.01.2024</span>
+        </div>
+      </div>
+
+      <!-- Criteria Table / Radio Options -->
+      <!-- We add a small top border and label -->
+      <div class="border-t pt-2 mb-4">
+        <!-- We'll align these in 2 columns: label + 4 radio buttons each -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <!-- Work Knowledge -->
+          <div class="flex items-center">
+            <label class="w-60 font-medium">Work Knowledge</label>
+            <div class="flex items-center space-x-4">
+              <span>{{advisorService.form4ByInternshipId.q1}}</span>
+            </div>
+          </div>
+
+          <!-- Attendance -->
+          <div class="flex items-center">
+            <label class="w-60 font-medium">Attendance</label>
+            <div class="flex items-center space-x-4">
+              <span>{{advisorService.form4ByInternshipId.q2}}</span>
+            </div>
+          </div>
+
+          <!-- Compliance with Business Rules -->
+          <div class="flex items-center">
+            <label class="w-60 font-medium"
+              >Compliance with Business Rules</label
+            >
+            <div class="flex items-center space-x-4">
+              <span>{{advisorService.form4ByInternshipId.q3}}</span>
+            </div>
+          </div>
+
+          <!-- Interest in Work -->
+          <div class="flex items-center">
+            <label class="w-60 font-medium">Interest in Work</label>
+            <div class="flex items-center space-x-4">
+              <span>{{advisorService.form4ByInternshipId.q4}}</span>
+            </div>
+          </div>
+
+          <!-- Learning and Internship Ability -->
+          <div class="flex items-center">
+            <label class="w-60 font-medium"
+              >Learning and Internship Ability</label
+            >
+            <div class="flex items-center space-x-4">
+              <span>{{advisorService.form4ByInternshipId.q5}}</span>
+            </div>
+          </div>
+
+          <!-- Communication with Supervisors -->
+          <div class="flex items-center">
+            <label class="w-60 font-medium"
+              >Communication with Supervisors</label
+            >
+            <div class="flex items-center space-x-4">
+              <span>{{advisorService.form4ByInternshipId.q6}}</span>
+            </div>
+          </div>
+
+          <!-- Communication with colleagues -->
+          <div class="flex items-center">
+            <label class="w-60 font-medium"
+              >Communication with colleagues</label
+            >
+            <div class="flex items-center space-x-4">
+              <label class="inline-flex items-center space-x-1">
+                <span>{{advisorService.form4ByInternshipId.q7}}</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- If yes, communication with the patient / customers -->
+          <div class="flex items-center">
+            <label class="w-60 font-medium"
+              >If yes, communication with the patient / customers</label
+            >
+            <div class="flex items-center space-x-4">
+              <label class="inline-flex items-center space-x-1">
+                <span>{{advisorService.form4ByInternshipId.q8}}</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Appearance -->
+          <div class="flex items-center">
+            <label class="w-60 font-medium">Appearance</label>
+            <div class="flex items-center space-x-4">
+              <span>{{advisorService.form4ByInternshipId.q9}}</span>
+            </div>
+          </div>
+
+          <!-- Eligibility for the Sector -->
+          <div class="flex items-center">
+            <label class="w-60 font-medium">Eligibility for the Sector</label>
+            <div class="flex items-center space-x-4">
+              <span>{{advisorService.form4ByInternshipId.q10}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- End Criteria -->
+
+      <!-- General Assessment -->
+      <div class="mt-4">
+        <label class="font-medium text-sm block mb-1">
+          General Assessment (Please specify if you have any aspects of our
+          student that you think are incomplete or satisfactory, other than the
+          above criteria).
+        </label>
+        <span> {{advisorService.form4ByInternshipId.generalAssesment}}</span>
+      </div>
+
+      <!-- Institution Personnel Info -->
+      <div class="mt-6 border-t pt-4">
+        <h2 class="text-sm font-medium mb-3 text-center">
+          Institution Personel Info
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Name</label>
+            <span
+              >{{advisorService.form4ByInternshipId.instutitionPersonName}}</span
+            >
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Surname</label>
+            <span
+              >{{advisorService.form4ByInternshipId.instutitionPersonSurname}}</span
+            >
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Email</label>
+            <span
+              >{{advisorService.form4ByInternshipId.instutitionPersonEmail}}</span
+            >
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Position</label>
+            <span
+              >{{advisorService.form4ByInternshipId.instutitionPersonPosition}}</span
+            >
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Phone Number</label>
+            <span
+              >{{advisorService.form4ByInternshipId.instutitionPersonNumber}}</span
+            >
+          </div>
+        </div>
+
+        <!-- Approve / Reject Buttons + Rejection Reason <div class="flex items-center space-x-4">
+        <button
+          type="button"
+          class="bg-blue-900 text-white px-6 py-2 rounded 
+                 hover:bg-blue-800 focus:outline-none 
+                 focus:ring-2 focus:ring-blue-500"
+        >
+          Approve
+        </button>
+        <button
+          type="button"
+          class="bg-blue-900 text-white px-6 py-2 rounded 
+                 hover:bg-blue-800 focus:outline-none 
+                 focus:ring-2 focus:ring-blue-500"
+        >
+          Reject
+        </button>-->
+
+        <!-- Rejection Reason <div class="flex-1">
+          <label class="block text-sm font-medium mb-1">Rejection Reason</label>
+          <input
+            type="text"
+            placeholder="Reason"
+            class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-400"
+          />
+        </div>-->
+      </div>
+      <!-- End Institution Personnel Info -->
+    </main>
+  </body>
+</html>

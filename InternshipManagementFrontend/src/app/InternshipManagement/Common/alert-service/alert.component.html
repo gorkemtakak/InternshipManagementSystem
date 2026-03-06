@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popup Example</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="flex items-center justify-center h-screen bg-gray-100">
+    <!-- Popup Container -->
+    <div class="relative max-w-sm w-full bg-white rounded-lg shadow-lg p-6">
+      <!-- Info Icon and Title -->
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center">
+          <span
+            class="bg-blue-500 text-white w-6 h-6 flex items-center justify-center rounded-full"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="size-6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
+              />
+            </svg>
+            <!--Burada icon değiştirebilirsin-->
+          </span>
+          <h2 class="ml-2 text-lg font-semibold">
+            {{
+              data.type === "error"
+                ? "error"
+                : data.type === "warning"
+                ? "warning"
+                : data.type === "success"
+                ? "success"
+                : "info"
+            }}
+          </h2>
+        </div>
+        <!-- Close Icon -->
+        <button
+          class="text-gray-400 hover:text-gray-600"
+          (click)="dialogRef.close()"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-5 h-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+      <!-- Popup Content -->
+      <p class="text-gray-700 text-sm mb-6"></p>
+      <div *ngIf="(data.message | typeof) === 'array'; else paragraphTemplate">
+        <div *ngFor="let item of data.message">
+          <span>{{ item }}</span>
+        </div>
+      </div>
+      <!-- Buttons -->
+      <div class="flex items-center justify-end space-x-4">
+        <ng-container *ngIf="data.buttons?.length">
+          <button
+            *ngFor="let button of data.buttons"
+            class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300"
+            (click)="onButtonClick(button.action)"
+          >
+            {{ button.text }}
+          </button>
+        </ng-container>
+        <button
+          *ngIf="data.okButton"
+          class="px-4 py-2 text-white bg-blue-500 rounded hover:bg-blue-600"
+          (click)="dialogRef.close()"
+        >
+          OK
+        </button>
+      </div>
+    </div>
+  </body>
+
+  <ng-template #paragraphTemplate>
+    <div class="flex items-center">
+      <span class="message-box">{{ data.message }}</span>
+      <ng-container *ngIf="data.info">
+        <div [matTooltip]="data.info" color="primary" class="text-lg"></div>
+      </ng-container>
+    </div>
+  </ng-template>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internship Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 font-sans">
+    <div class="flex h-screen">
+      <!-- Sidebar -->
+      <div class="w-64 bg-white h-screen shadow-md">
+        <!-- Header Section -->
+        <div class="p-6">
+          <img
+            src="C:\Users\Emir\Desktop\Yazıılım html\üü.png"
+            alt="University Logo"
+            class="w-15 h-15 mb-4"
+          />
+          <h1 class="text-gray-700 text-xl font-semibold">
+            INTERNSHIP MANAGEMENT SYSTEM
+          </h1>
+        </div>
+        <!-- Menu Items -->
+        <nav class="mt-6">
+          <ul>
+            <!-- Main Page -->
+            <li class="mb-4">
+              <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+                  />
+                </svg>
+
+                <span>Main Page</span>
+              </a>
+            </li>
+            <!-- Internship Book -->
+            <li class="mb-4">
+              <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"
+                  />
+                </svg>
+
+                <span routerLink="/student-internshipBook"
+                  >Internship Book</span
+                >
+              </a>
+            </li>
+            <!-- Internship Application Progress -->
+            <li class="mb-4">
+              <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 6h.008v.008H6V6Z"
+                  />
+                </svg>
+
+                <span routerLink="/student-internshipProgress"
+                  >Internship Application Progress</span
+                >
+              </a>
+            </li>
+            <!-- Profile -->
+            <li class="mb-4">
+              <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                  />
+                </svg>
+
+                <span routerLink="/student-profilePage">Profile</span>
+              </a>
+            </li>
+            <!-- Announcement -->
+            <li>
+              <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46"
+                  />
+                </svg>
+
+                <span routerLink="/student-announcement">Announcement</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Main Content -->
+      <div class="flex-1 p-6">
+        <!-- User Info -->
+        <div class="grid grid-cols-3 gap-4 mb-6">
+          <div class="bg-white p-4 shadow-md rounded-lg">
+            <h3 class="text-gray-700 font-semibold">
+              USER NAME:
+              {{
+                studentService.student.name +
+                  " " +
+                  studentService.student.surname
+              }}
+            </h3>
+            <p class="text-gray-600 text-sm">
+              ID: {{ studentService.student.studentSchoolId }}
+            </p>
+            <p class="text-gray-600 text-sm">
+              DEPARTMENT: {{ studentService.student.department }}
+            </p>
+          </div>
+          <div class="bg-white p-4 shadow-md rounded-lg">
+            <h3 class="text-gray-700 font-semibold">
+              ADVISOR NAME:
+              {{
+                studentService.advisor.name +
+                  " " +
+                  studentService.advisor.surname
+              }}
+            </h3>
+            <p class="text-gray-600 text-sm">
+              MAIL: {{ studentService.advisor.email }}
+            </p>
+            <p class="text-gray-600 text-sm">
+              DEPARTMENT: {{ studentService.advisor.department }}
+            </p>
+          </div>
+          <div class="bg-white p-4 shadow-md rounded-lg">
+            <h3 class="text-gray-700 font-semibold">APPLICATION PROGRESS</h3>
+            <div class="flex items-center mt-4 space-x-4">
+              <div class="flex flex-col items-center">
+                <div
+                  class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white"
+                  [ngClass]="
+                    studentService.internshipByStudentId
+                      .internshipFormStatusId == 4
+                      ? 'w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white'
+                      : studentService.internshipByStudentId
+                          .internshipFormStatusId == 0
+                      ? 'w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white'
+                      : 'w-6 h-6 bg-gray-500 rounded-full flex items-center justify-center text-white'
+                  "
+                ></div>
+                <p class="text-xs mt-2">Draft</p>
+              </div>
+              <div class="h-1 w-8 bg-gray-300"></div>
+              <div class="flex flex-col items-center">
+                <div
+                  class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white"
+                  [ngClass]="
+                    studentService.internshipByStudentId
+                      .internshipFormStatusId == 4
+                      ? 'w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white'
+                      : studentService.internshipByStudentId
+                          .internshipFormStatusId == 1
+                      ? 'w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white'
+                      : 'w-6 h-6 bg-gray-500 rounded-full flex items-center justify-center text-white'
+                  "
+                ></div>
+                <p class="text-xs mt-2">Advisor Approval</p>
+              </div>
+              <div class="h-1 w-8 bg-gray-300"></div>
+              <div class="flex flex-col items-center">
+                <div
+                  class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white"
+                  [ngClass]="
+                    studentService.internshipByStudentId
+                      .internshipFormStatusId == 4
+                      ? 'w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white'
+                      : studentService.internshipByStudentId
+                          .internshipFormStatusId == 2
+                      ? 'w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white'
+                      : 'w-6 h-6 bg-gray-500 rounded-full flex items-center justify-center text-white'
+                  "
+                ></div>
+                <p class="text-xs mt-2">SGK Approval</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

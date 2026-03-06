@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internship Management System</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 text-gray-700">
+    <!-- Wrap everything in a flex container with min-h-screen -->
+    <div class="flex min-h-screen">
+      <!-- Sidebar (NO h-screen) -->
+      <aside class="w-64 bg-white shadow-md flex-shrink-0">
+        <!-- Header Section -->
+        <div class="p-6">
+          <!-- Your actual logo path -->
+          <img
+            src="C:\Users\Emir\Desktop\Yazıılım html\üü.png"
+            alt="University Logo"
+            class="w-15 h-15 mb-4"
+          />
+          <h1 class="text-gray-700 text-xl font-semibold">
+            INTERNSHIP MANAGEMENT SYSTEM
+          </h1>
+        </div>
+
+        <!-- Menu Items -->
+        <nav class="mt-6">
+          <ul>
+            <!-- Main Page -->
+            <li class="mb-4">
+              <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="w-6 h-6 mr-3"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m2.25 12 8.954-8.955c.44-.439 
+                   1.152-.439 1.591 0L21.75 12
+                   M4.5 9.75v10.125c0 .621.504 1.125 
+                   1.125 1.125H9.75v-4.875
+                   c0-.621.504-1.125 1.125-1.125h2.25
+                   c.621 0 1.125.504 1.125 1.125V21h4.125
+                   c.621 0 1.125-.504 1.125-1.125V9.75
+                   M8.25 21h8.25"
+                  />
+                </svg>
+                <span routerLink="/student-overview">Main Page</span>
+              </a>
+            </li>
+
+            <!-- Internship Book -->
+            <li class="mb-4">
+              <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="w-6 h-6 mr-3"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 6.042A8.967 8.967 0 0 0 6 3.75
+                   c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18
+                   c2.305 0 4.408.867 6 2.292
+                   m0-14.25a8.966 8.966 0 0 1 6-2.292
+                   c1.052 0 2.062.18 3 .512v14.25
+                   A8.987 8.987 0 0 0 18 18
+                   a8.967 8.967 0 0 0-6 2.292
+                   m0-14.25v14.25"
+                  />
+                </svg>
+                <span routerLink="/student-internshipBook"
+                  >Internship Book</span
+                >
+              </a>
+            </li>
+
+            <!-- Internship Application Progress -->
+            <li class="mb-4">
+              <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="w-6 h-6 mr-3"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318
+                   c0 .597.237 1.17.659 1.591l9.581 9.581
+                   c.699.699 1.78.872 2.607.33
+                   a18.095 18.095 0 0 0 5.223-5.223
+                   c.542-.827.369-1.908-.33-2.607L11.16 3.66
+                   A2.25 2.25 0 0 0 9.568 3Z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 6h.008v.008H6V6Z"
+                  />
+                </svg>
+                <span>Internship Application Progress</span>
+              </a>
+            </li>
+
+            <!-- Profile -->
+            <li class="mb-4">
+              <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="w-6 h-6 mr-3"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75
+                   a7.488 7.488 0 0 0-5.982 2.975
+                   m11.963 0a9 9 0 1 0-11.963 0
+                   m11.963 0A8.966 8.966 0 0 1 12 21
+                   a8.966 8.966 0 0 1-5.982-2.275
+                   M15 9.75a3 3 0 1 1-6 0
+                   3 3 0 0 1 6 0Z"
+                  />
+                </svg>
+                <span routerLink="/student-profilePage">Profile</span>
+              </a>
+            </li>
+
+            <!-- Announcement -->
+            <li>
+              <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="w-6 h-6 mr-3"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5
+                   a4.5 4.5 0 1 1 0-9h.75
+                   c.704 0 1.402-.03 2.09-.09
+                   m0 9.18c.253.962.584 1.892.985 2.783
+                   .247.55.06 1.21-.463 1.511l-.657.38
+                   c-.551.318-1.26.117-1.527-.461
+                   a20.845 20.845 0 0 1-1.44-4.282
+                   m3.102.069a18.03 18.03 0 0 1-.59-4.59
+                   c0-1.586.205-3.124.59-4.59
+                   m0 9.18a23.848 23.848 0 0 1 8.835 2.535
+                   M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535
+                   m0 0A23.74 23.74 0 0 0 18.795 3
+                   m.38 1.125a23.91 23.91 0 0 1 1.014 5.395
+                   m-1.014 8.855c-.118.38-.245.754-.38 1.125
+                   m.38-1.125a23.91 23.91 0 0 0 1.014-5.395
+                   m0-3.46c.495.413.811 1.035.811 1.73
+                   0 .695-.316 1.317-.811 1.73
+                   m0-3.46a24.347 24.347 0 0 1 0 3.46"
+                  />
+                </svg>
+                <span routerLink="/student-announcement">Announcement</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content grows to fill remaining space -->
+      <main class="flex-1 p-6">
+        <!-- Tabs Row -->
+        <div class="mb-6 flex items-center space-x-6 text-sm font-medium">
+          <!-- Student Info Tab -->
+          <button
+            (click)="selectTab(0)"
+            class="pb-1 border-b-2 border-transparent text-gray-500 hover:text-blue-600 focus:outline-none"
+          >
+            Student Info
+          </button>
+
+          <!-- Workplace Info Tab -->
+          <button
+            (click)="selectTab(1)"
+            class="pb-1 border-b-2 border-transparent text-gray-500 hover:text-blue-600 focus:outline-none"
+          >
+            Workplace Info
+          </button>
+
+          <!-- Internship Info Tab -->
+          <button
+            (click)="selectTab(2)"
+            class="pb-1 border-b-2 border-transparent text-gray-500 hover:text-blue-600 focus:outline-none"
+          >
+            Internship Info
+          </button>
+
+          <!-- Internship Document Tab -->
+          <button
+            (click)="selectTab(3)"
+            class="pb-1 border-b-2 border-transparent text-gray-500 hover:text-blue-600 focus:outline-none"
+          >
+            Internship Document
+          </button>
+
+          <!-- Document Upload Tab -->
+          <button
+            (click)="selectTab(4)"
+            class="pb-1 border-b-2 border-transparent text-gray-500 hover:text-blue-600 focus:outline-none"
+          >
+            Document Upload
+          </button>
+
+          <!-- Status Tab -->
+          <button
+            (click)="selectTab(5)"
+            class="pb-1 border-b-2 border-transparent text-gray-500 hover:text-blue-600 focus:outline-none"
+          >
+            Status
+          </button>
+
+          <!-- Spacer that replaces the removed placeholders -->
+          <div class="flex-1"></div>
+        </div>
+        <ng-container [ngSwitch]="tabId">
+          <!-- STUDENT INFO SECTION (Default) -->
+          <ng-container *ngSwitchCase="0">
+            <div id="student-info" class="bg-white shadow p-6 rounded">
+              <form action="#" method="POST" class="space-y-4">
+                <div>
+                  <label
+                    for="courseCode"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Course Code
+                  </label>
+                  <input
+                    type="text"
+                    id="courseCOde"
+                    name="residenceAddress"
+                    class="block w-64 p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="Enter the course code"
+                    [(ngModel)]="courseCode"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="phoneNumber"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Phone Number
+                  </label>
+                  <input
+                    type="text"
+                    id="phoneNumber"
+                    name="phoneNumber"
+                    class="block w-64 p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="Enter your phone number..."
+                    [(ngModel)]="phone"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="classYear"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Class Year
+                  </label>
+                  <input
+                    type="number"
+                    id="classYear"
+                    name="classYear"
+                    class="block w-64 p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="Enter your class year..."
+                    [(ngModel)]="classYear"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="isDependentToParent"
+                    class="block text-sm font-medium text-gray-700 mb-1 pl-16"
+                  >
+                    Is Dependent To Parent
+                  </label>
+                  <input
+                    type="checkbox"
+                    id="isDependentToParent"
+                    name="isDependentToParent"
+                    class="block w-64 p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    [(ngModel)]="isDependentToParent"
+                  />
+                </div>
+
+                <!-- Save Button -->
+              </form>
+            </div>
+          </ng-container>
+
+          <!-- end #student-info -->
+          <ng-container *ngSwitchCase="1">
+            <!-- WORKPLACE INFO SECTION (Hidden by default) -->
+            <div id="workplace-info">
+              <!-- "General Information" Title & line -->
+              <h2 class="font-semibold text-gray-700 text-base">
+                General Information
+              </h2>
+              <hr class="border-t border-blue-200 mb-4" />
+
+              <!-- 2-column layout for inputs -->
+              <div class="grid grid-cols-2 gap-x-8 gap-y-4 mb-6">
+                <!-- Firm Name -->
+                <div>
+                  <label
+                    for="firmName"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Firm Name
+                  </label>
+                  <input
+                    type="text"
+                    id="firmName"
+                    name="firmName"
+                    class="block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="Enter firm name..."
+                    [(ngModel)]="instutitionName"
+                  />
+                </div>
+
+                <!-- Service Area (select) -->
+                <div>
+                  <label
+                    for="serviceArea"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Service Area
+                  </label>
+                  <input
+                    type="text"
+                    id="firmName"
+                    name="firmName"
+                    class="block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="Enter service area..."
+                    [(ngModel)]="department"
+                  />
+                </div>
+
+                <!-- Firm Address -->
+                <div>
+                  <label
+                    for="residenceAddress"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Residence address
+                  </label>
+                  <input
+                    type="text"
+                    id="residenceAddress"
+                    name="residenceAddress"
+                    class="block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="Enter your address..."
+                    [(ngModel)]="address"
+                  />
+                </div>
+
+                <!-- Phone Number -->
+                <div>
+                  <label
+                    for="phoneNumberFirm"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Phone Number
+                  </label>
+                  <input
+                    type="text"
+                    id="phoneNumberFirm"
+                    name="phoneNumberFirm"
+                    class="block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="e.g., +90 555 555 55 55"
+                    [(ngModel)]="phoneNumber"
+                  />
+                </div>
+              </div>
+
+              <!-- Institution Personnel Info -->
+              <h2 class="font-semibold text-gray-700 text-base mt-4">
+                Institution Personel Info
+              </h2>
+              <hr class="border-t border-blue-200 mb-4" />
+
+              <div class="grid grid-cols-2 gap-x-8 gap-y-4">
+                <!-- Name -->
+                <div>
+                  <label
+                    for="personelName"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    id="personelName"
+                    name="personelName"
+                    class="block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="Enter name..."
+                    [(ngModel)]="instutitionAdvisorName"
+                  />
+                </div>
+
+                <!-- Email -->
+                <div>
+                  <label
+                    for="personelEmail"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="personelEmail"
+                    name="personelEmail"
+                    class="block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="person@example.com"
+                    [(ngModel)]="instutitionAdvisorEmail"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="personelEmail"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Title
+                  </label>
+                  <input
+                    type="title"
+                    id="personelTitle"
+                    name="personelTitle"
+                    class="block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="Menager..."
+                    [(ngModel)]="instutitionAdvisorTitle"
+                  />
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <!-- end #workplace-info -->
+          <ng-container *ngSwitchCase="2">
+            <div id="internship-info" class="bg-white shadow p-6 rounded">
+              <!-- Example fields: you can adjust or add more as needed -->
+              <div class="grid grid-cols-2 gap-6">
+                <!-- Internship Type -->
+
+                <!-- Start Date -->
+                <div>
+                  <label
+                    for="startDate"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Start Date
+                  </label>
+                  <input
+                    type="date"
+                    id="startDate"
+                    name="startDate"
+                    class="block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    [(ngModel)]="startDate"
+                  />
+                </div>
+
+                <!-- End Date -->
+                <div>
+                  <label
+                    for="endDate"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    End Date
+                  </label>
+                  <input
+                    type="date"
+                    id="endDate"
+                    name="endDate"
+                    class="block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    [(ngModel)]="endDate"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="dateCount"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Date Count
+                  </label>
+                  <input
+                    type="number"
+                    id="dateCount"
+                    name="dateCount"
+                    class="block w-64 p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="Enter your class year..."
+                    [(ngModel)]="dateCount"
+                  />
+                </div>
+
+                <div class="flex items-center space-x-6">
+                  <div *ngFor="let opt of options; ">
+                    <label class="inline-flex items-center space-x-1">
+                      <input
+                        type="radio"
+                        class="form-check-input"
+                        [value]="internshipTypeId.value"
+                        [checked]="opt.value==internshipTypeId.value"
+                        (change)="changeInternshipTypeId(opt)"
+                      />
+                      {{opt.name}}
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Save Button -->
+              <div class="mt-6">
+                <button
+                  type="submit"
+                  class="bg-blue-900 text-white px-6 py-2 rounded hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  (click)="saveForInternshipForm()"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </ng-container>
+          <!-- ================= NEW INTERNSHIP INFO SECTION ================= -->
+
+          <!-- end #internship-info -->
+          <ng-container *ngSwitchCase="3">
+            <div id="internship-document" class="bg-white shadow p-6 rounded">
+              <!-- Heading text -->
+              <p class="text-gray-700 mb-3">
+                You have to download the internship application form. After
+                that, you should sign and stamp the necessary parts.
+              </p>
+              <hr class="border-t border-gray-300 mb-6" />
+
+              <!-- Download Box -->
+              <div class="flex items-center bg-gray-300 p-4 rounded-md">
+                <span class="text-gray-800 font-medium">
+                  Internship Form File
+                </span>
+                <!-- Download button (pushes to the right) -->
+                <button
+                  class="ml-auto flex items-center bg-gray-400 text-white px-3 py-2 rounded-md hover:bg-gray-500 focus:outline-none"
+                  (click)="downloadAcceptenceFile('application/pdf')"
+                >
+                  <a> Download</a>
+                  <!-- Download icon (or any icon you prefer) -->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="w-5 h-5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 16.5v2.25A2.25 2.25 0 0 0 
+       5.25 21h13.5A2.25 2.25 0 0 0 
+       21 18.75V16.5
+       m-4.5-6-3 3m0 0-3-3m3 3V3"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </ng-container>
+          <!-- =========== INTERNSHIP DOCUMENT SECTION =========== -->
+
+          <!-- end #internship-document -->
+          <ng-container *ngSwitchCase="4">
+            <div id="document-upload" class="bg-white shadow p-6 rounded">
+              <p class="text-gray-700 mb-3">
+                After the upload you can send the form to your advisor
+              </p>
+              <hr class="border-t border-gray-300 mb-6" />
+
+              <h2 class="text-lg font-semibold mb-4">
+                Upload the Internship application form
+              </h2>
+
+              <!-- Upload Box -->
+              <div
+                class="mx-auto w-72 h-48 bg-gray-200 rounded-md flex flex-col items-center justify-center text-center"
+              >
+                <input
+                  type="file"
+                  #fileInput
+                  multiple="false"
+                  class="hidden"
+                  accept=".pdf"
+                  (change)="uploadFile($event)"
+                />
+                <!-- Upload icon or plus sign -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="w-12 h-12 text-gray-500 mb-1"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19.5 10.5c.667 0 1.333 0 2 0
+       m-2-2V7.125c0-1.241-1.009-2.25-2.25-2.25H14
+       M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5
+       A2.25 2.25 0 0 0 21 18.75V16.5
+       m-4.5-6-3 3m0 0-3-3m3 3V2.25"
+                  />
+                </svg>
+                <button (click)="fileInput.click()">
+                  <p class="text-gray-600 text-sm">Click to upload</p>
+                  <p class="text-gray-400 text-xs">PDF | &lt; 3 MB</p>
+                  {{fileName}}
+                </button>
+              </div>
+
+              <!-- Send Button -->
+              <div class="mt-6">
+                <button
+                  type="button"
+                  class="bg-blue-900 text-white px-6 py-2 rounded hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  (click)="uploadDocument()"
+                >
+                  Send
+                </button>
+              </div>
+            </div>
+          </ng-container>
+          <!-- ================= NEW: DOCUMENT UPLOAD SECTION ================= -->
+
+          <!-- end #document-upload -->
+          <ng-container *ngSwitchCase="5">
+            <div id="status" class="bg-white shadow p-6 rounded">
+              <div class="overflow-x-auto">
+                <table class="min-w-full">
+                  <thead>
+                    <tr class="border-b border-gray-200 text-left">
+                      <th class="py-2 px-4 text-gray-700">Status</th>
+                      <th class="py-2 px-4 text-gray-700">Reject Reason</th>
+                      <th class="py-2 px-4 text-gray-700">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200 text-sm">
+                    <tr>
+                      <td class="py-2 px-4">
+                        {{studentService.internshipByStudentId.internshipFormStatusId==0?'Draft':studentService.internshipByStudentId.internshipFormStatusId==1?'AdvisorApproval':studentService.internshipByStudentId.internshipFormStatusId==2?'SgkApproval':'Approved'}}
+                      </td>
+                      <td class="py-2 px-4">
+                        {{studentService.internshipByStudentId.rejectionReason}}
+                      </td>
+                      <td class="py-2 px-4">
+                        {{(studentService.internshipByStudentId.startDate |date)
+                        + ' - '+ (studentService.internshipByStudentId.endDate
+                        |date)}}
+                      </td>
+                    </tr>
+
+                    <!-- Blank rows or more items if needed... -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </ng-container>
+          <!-- ================= NEW: STATUS SECTION ================= -->
+
+          <!-- end #status -->
+        </ng-container>
+      </main>
+    </div>
+    <!-- end outer flex container -->
+  </body>
+</html>

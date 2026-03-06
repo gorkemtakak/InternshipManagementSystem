@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<body class="bg-gray-100 text-gray-700 min-h-screen flex">
+  <!-- Sidebar İşyerindeki Adam için -->
+  <div class="w-64 bg-white h-screen shadow-md">
+    <!-- Header Section -->
+    <div class="p-6">
+      <img
+        src="C:\Users\Emir\Desktop\Yazıılım html\üü.png"
+        alt="University Logo"
+        class="w-15 h-15 mb-4"
+      />
+      <h1 class="text-gray-700 text-xl font-semibold">
+        INTERNSHIP MANAGEMENT SYSTEM
+      </h1>
+    </div>
+    <!-- Menu Items -->
+    <nav class="mt-6">
+      <ul>
+        <li class="mb-4">
+          <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+            <svg
+              stroke-width="2"
+              stroke="currentColor"
+              class="size-5"
+              viewBox="0 0 384 512"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
+              <path
+                d="M0 64C0 28.7 28.7 0 64 0H224V128c0 17.7 14.3 32 32 32H384V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zm384 64H256V0L384 128z"
+              ></path>
+            </svg>
+            <span
+              (click)="
+                instutitionAdvisiorService.route('/instutitionAdvisor-overview')
+              "
+              >Form 4
+            </span>
+          </a>
+        </li>
+        <li class="mb-4">
+          <a class="flex items-center p-4 text-gray-700 hover:bg-gray-100">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="size-6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+              />
+            </svg>
+
+            <span
+              (click)="
+                instutitionAdvisiorService.route(
+                  '/instutitionAdvisor-internshipBook'
+                )
+              "
+              >Internship Book</span
+            >
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6">
+    <!-- Student Information Header -->
+    <div class="border-b pb-2 mb-4">
+      <h1 class="text-center text-base font-semibold">Student Information</h1>
+    </div>
+
+    <!-- Student Info Fields (2 rows, 4 columns) -->
+    <div class="grid grid-cols-4 gap-4 text-sm mb-6">
+      <!-- Row 1 -->
+      <div>
+        <label class="block font-medium mb-1">Student Name</label>
+        <span>{{ instutitionAdvisiorService.internship.studentName }}</span>
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Student Surname</label>
+        <span>{{ instutitionAdvisiorService.internship.studentSurname }}</span>
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Student ID</label>
+        <span>{{ instutitionAdvisiorService.internship.studentSchoolId }}</span>
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Course Code</label>
+        <span>{{ instutitionAdvisiorService.internship.courseId }}</span>
+      </div>
+
+      <!-- Row 2 -->
+      <div>
+        <label class="block font-medium mb-1">Student Department</label>
+        <span>{{ instutitionAdvisiorService.internship.department }}</span>
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Student Email</label>
+        <span>{{ instutitionAdvisiorService.internship.studentEmail }}</span>
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Internship Start Date</label>
+        <span>{{
+          instutitionAdvisiorService.internship.startDate | date
+        }}</span>
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Internship End Date</label>
+        <span>{{ instutitionAdvisiorService.internship.endDate | date }}</span>
+      </div>
+    </div>
+
+    <!-- Criteria Table / Radio Options -->
+    <!-- We add a small top border and label -->
+    <div class="border-t pt-2 mb-4">
+      <!-- We'll align these in 2 columns: label + 4 radio buttons each -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <!-- Work Knowledge -->
+        <div class="flex items-center">
+          <label class="w-60 font-medium">Work Knowledge</label>
+          <div *ngFor="let opt of options">
+            <label class="inline-flex items-center space-x-1">
+              <input
+                type="radio"
+                class="form-check-input"
+                [value]="q1.value"
+                [checked]="opt.value == q1.value"
+                (change)="changeQ1(opt)"
+              />
+              {{ opt.name }}
+            </label>
+          </div>
+        </div>
+
+        <!-- Attendance -->
+        <div class="flex items-center">
+          <label class="w-60 font-medium">Attendance</label>
+          <div *ngFor="let opt of options">
+            <label class="inline-flex items-center space-x-1">
+              <input
+                type="radio"
+                class="form-check-input"
+                [value]="q2.value"
+                [checked]="opt.value == q2.value"
+                (change)="changeQ2(opt)"
+              />
+              {{ opt.name }}
+            </label>
+          </div>
+        </div>
+
+        <!-- Compliance with Business Rules -->
+        <div class="flex items-center">
+          <label class="w-60 font-medium">Compliance with Business Rules</label>
+          <div *ngFor="let opt of options">
+            <label class="inline-flex items-center space-x-1">
+              <input
+                type="radio"
+                class="form-check-input"
+                [value]="q3.value"
+                [checked]="opt.value == q3.value"
+                (change)="changeQ3(opt)"
+              />
+              {{ opt.name }}
+            </label>
+          </div>
+        </div>
+
+        <!-- Interest in Work -->
+        <div class="flex items-center">
+          <label class="w-60 font-medium">Interest in Work</label>
+          <div *ngFor="let opt of options">
+            <label class="inline-flex items-center space-x-1">
+              <input
+                type="radio"
+                class="form-check-input"
+                [value]="q4.value"
+                [checked]="opt.value == q4.value"
+                (change)="changeQ4(opt)"
+              />
+              {{ opt.name }}
+            </label>
+          </div>
+        </div>
+
+        <!-- Learning and Internship Ability -->
+        <div class="flex items-center">
+          <label class="w-60 font-medium"
+            >Learning and Internship Ability</label
+          >
+          <div *ngFor="let opt of options">
+            <label class="inline-flex items-center space-x-1">
+              <input
+                type="radio"
+                class="form-check-input"
+                [value]="q5.value"
+                [checked]="opt.value == q5.value"
+                (change)="changeQ5(opt)"
+              />
+              {{ opt.name }}
+            </label>
+          </div>
+        </div>
+
+        <!-- Communication with Supervisors -->
+        <div class="flex items-center">
+          <label class="w-60 font-medium">Communication with Supervisors</label>
+          <div *ngFor="let opt of options">
+            <label class="inline-flex items-center space-x-1">
+              <input
+                type="radio"
+                class="form-check-input"
+                [value]="q6.value"
+                [checked]="opt.value == q6.value"
+                (change)="changeQ6(opt)"
+              />
+              {{ opt.name }}
+            </label>
+          </div>
+        </div>
+
+        <!-- Communication with colleagues -->
+        <div class="flex items-center">
+          <label class="w-60 font-medium">Communication with colleagues</label>
+          <div *ngFor="let opt of options">
+            <label class="inline-flex items-center space-x-1">
+              <input
+                type="radio"
+                class="form-check-input"
+                [value]="q7.value"
+                [checked]="opt.value == q7.value"
+                (change)="changeQ7(opt)"
+              />
+              {{ opt.name }}
+            </label>
+          </div>
+        </div>
+
+        <!-- If yes, communication with the patient / customers -->
+        <div class="flex items-center">
+          <label class="w-60 font-medium"
+            >If yes, communication with the patient / customers</label
+          >
+          <div *ngFor="let opt of options">
+            <label class="inline-flex items-center space-x-1">
+              <input
+                type="radio"
+                class="form-check-input"
+                [value]="q8.value"
+                [checked]="opt.value == q8.value"
+                (change)="changeQ8(opt)"
+              />
+              {{ opt.name }}
+            </label>
+          </div>
+        </div>
+
+        <!-- Appearance -->
+        <div class="flex items-center">
+          <label class="w-60 font-medium">Appearance</label>
+          <div *ngFor="let opt of options">
+            <label class="inline-flex items-center space-x-1">
+              <input
+                type="radio"
+                class="form-check-input"
+                [value]="q9.value"
+                [checked]="opt.value == q9.value"
+                (change)="changeQ9(opt)"
+              />
+              {{ opt.name }}
+            </label>
+          </div>
+        </div>
+
+        <!-- Eligibility for the Sector -->
+        <div class="flex items-center">
+          <label class="w-60 font-medium">Eligibility for the Sector</label>
+          <div *ngFor="let opt of options">
+            <label class="inline-flex items-center space-x-1">
+              <input
+                type="radio"
+                class="form-check-input"
+                [value]="q10.value"
+                [checked]="opt.value == q10.value"
+                (change)="changeQ10(opt)"
+              />
+              {{ opt.name }}
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Criteria -->
+
+    <!-- General Assessment -->
+    <div class="mt-4">
+      <label class="font-medium text-sm block mb-1">
+        General Assessment (Please specify if you have any aspects of our
+        student that you think are incomplete or satisfactory, other than the
+        above criteria).
+      </label>
+      <textarea
+        rows="3"
+        class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-400"
+        [(ngModel)]="generalAssesment"
+      ></textarea>
+    </div>
+
+    <!-- Institution Personnel Info -->
+    <div class="mt-6 border-t pt-4">
+      <h2 class="text-sm font-medium mb-3 text-center">
+        Institution Personel Info
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Name</label>
+          <input
+            type="text"
+            placeholder="Name"
+            class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-400"
+            [(ngModel)]="name"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Surname</label>
+          <input
+            type="text"
+            placeholder="Surname"
+            class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-400"
+            [(ngModel)]="surname"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Email</label>
+          <input
+            type="email"
+            placeholder="Email"
+            class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-400"
+            [(ngModel)]="email"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Position</label>
+          <input
+            type="text"
+            placeholder="Position"
+            class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-400"
+            [(ngModel)]="title"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Phone Number</label>
+          <input
+            type="text"
+            placeholder="Phone Number"
+            class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-400"
+            [(ngModel)]="phoneNumber"
+          />
+        </div>
+      </div>
+
+      <!-- Approve / Reject Buttons + Rejection Reason -->
+      <div class="flex items-center space-x-4">
+        <button
+          type="button"
+          class="bg-blue-900 text-white px-6 py-2 rounded hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          (click)="setStatus(1)"
+        >
+          Approve
+        </button>
+        <button
+          type="button"
+          class="bg-red-900 text-white px-6 py-2 rounded hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          (click)="setStatus(3)"
+        >
+          Reject
+        </button>
+        <!-- Rejection Reason -->
+        <div class="flex-1">
+          <label class="block text-sm font-medium mb-1">Rejection Reason</label>
+          <input
+            type="text"
+            placeholder="Reason"
+            class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-400"
+            [(ngModel)]="rejectReason"
+          />
+        </div>
+      </div>
+    </div>
+    <!-- End Institution Personnel Info -->
+  </main>
+</body>
